@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.jayas.dm_assistant.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" >
+        <action
+            android:id="@+id/action_dashboardFragment_to_monstersFragment"
+            app:destination="@id/monstersFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_spellsFragment"
+            app:destination="@id/spellsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_magicItemsFragment"
+            app:destination="@id/magicItemsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_armorFragment"
+            app:destination="@id/armorFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_weaponsFragment"
+            app:destination="@id/weaponsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_noteListFragment"
+            app:destination="@id/noteListFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_mapGeneratorFragment"
+            app:destination="@id/mapGeneratorFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_combatTrackerFragment"
+            app:destination="@id/combatTrackerFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_npcsFragment"
+            app:destination="@id/npcsFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_aboutFragment"
+            app:destination="@id/aboutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.jayas.dm_assistant.ui.about.AboutFragment"
+        android:label="About"
+        tools:layout="@layout/fragment_about" />
+
+    <fragment
+        android:id="@+id/savedMapsFragment"
+        android:name="com.jayas.dm_assistant.ui.map.SavedMapsFragment"
+        android:label="Saved Maps"
+        tools:layout="@layout/fragment_saved_maps">
+        <action
+            android:id="@+id/action_savedMapsFragment_to_mapGeneratorFragment"
+            app:destination="@id/mapGeneratorFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/monstersFragment"
+        android:name="com.jayas.dm_assistant.ui.monsters.MonstersFragment"
+        android:label="Monsters"
+        tools:layout="@layout/fragment_entity_list" >
+        <action
+            android:id="@+id/action_monstersFragment_to_monsterDetailFragment"
+            app:destination="@id/monsterDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/monsterDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.monsters.MonsterDetailFragment"
+        android:label="Monster Details"
+        tools:layout="@layout/fragment_monster_detail" >
+        <argument
+            android:name="monsterSlug"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/spellsFragment"
+        android:name="com.jayas.dm_assistant.ui.spells.SpellsFragment"
+        android:label="Spells"
+        tools:layout="@layout/fragment_entity_list">
+        <action
+            android:id="@+id/action_spellsFragment_to_spellDetailFragment"
+            app:destination="@id/spellDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/spellDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.spells.SpellDetailFragment"
+        android:label="Spell Details"
+        tools:layout="@layout/fragment_spell_detail">
+        <argument
+            android:name="spellSlug"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/magicItemsFragment"
+        android:name="com.jayas.dm_assistant.ui.magicItems.MagicItemsFragment"
+        android:label="Magic Items"
+        tools:layout="@layout/fragment_entity_list">
+        <action
+            android:id="@+id/action_magicItemsFragment_to_magicItemDetailFragment"
+            app:destination="@id/magicItemDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/magicItemDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.magicItems.MagicItemDetailFragment"
+        android:label="Magic Item Details"
+        tools:layout="@layout/fragment_magic_item_detail">
+        <argument
+            android:name="magicItemSlug"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/armorFragment"
+        android:name="com.jayas.dm_assistant.ui.armor.ArmorFragment"
+        android:label="Armor"
+        tools:layout="@layout/fragment_entity_list">
+        <action
+            android:id="@+id/action_armorFragment_to_armorDetailFragment"
+            app:destination="@id/armorDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/armorDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.armor.ArmorDetailFragment"
+        android:label="Armor Details"
+        tools:layout="@layout/fragment_armor_detail">
+        <argument
+            android:name="armorSlug"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/weaponsFragment"
+        android:name="com.jayas.dm_assistant.ui.weapons.WeaponsFragment"
+        android:label="Weapons"
+        tools:layout="@layout/fragment_entity_list">
+        <action
+            android:id="@+id/action_weaponsFragment_to_weaponDetailFragment"
+            app:destination="@id/weaponDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/weaponDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.weapons.WeaponDetailFragment"
+        android:label="Weapon Details"
+        tools:layout="@layout/fragment_weapon_detail">
+        <argument
+            android:name="weaponSlug"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/noteListFragment"
+        android:name="com.jayas.dm_assistant.ui.notes.NoteListFragment"
+        android:label="Notes"
+        tools:layout="@layout/fragment_note_list" >
+        <action
+            android:id="@+id/action_noteListFragment_to_noteDetailFragment"
+            app:destination="@id/noteDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/noteDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.notes.NoteDetailFragment"
+        android:label="Note"
+        tools:layout="@layout/fragment_note_detail" >
+        <argument
+            android:name="noteId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+    <fragment
+        android:id="@+id/mapGeneratorFragment"
+        android:name="com.jayas.dm_assistant.ui.map.MapGeneratorFragment"
+        android:label="Map Generator"
+        tools:layout="@layout/fragment_map_generator">
+        <argument
+            android:name="savedMapId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <action
+            android:id="@+id/action_mapGeneratorFragment_to_savedMapsFragment"
+            app:destination="@id/savedMapsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/combatTrackerFragment"
+        android:name="com.jayas.dm_assistant.ui.combat.CombatTrackerFragment"
+        android:label="Combat Tracker"
+        tools:layout="@layout/fragment_combat_tracker" />
+    <fragment
+        android:id="@+id/npcsFragment"
+        android:name="com.jayas.dm_assistant.ui.npcs.NpcsFragment"
+        android:label="NPCs"
+        tools:layout="@layout/fragment_entity_list">
+        <action
+            android:id="@+id/action_npcsFragment_to_npcDetailFragment"
+            app:destination="@id/npcDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/npcDetailFragment"
+        android:name="com.jayas.dm_assistant.ui.npcs.NpcDetailFragment"
+        android:label="NPC Details"
+        tools:layout="@layout/fragment_npc_detail">
+        <argument
+            android:name="npcId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+    <action
+        android:id="@+id/action_global_settingsFragment"
+        app:destination="@id/settingsFragment" />
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.jayas.dm_assistant.ui.settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/characterSheetFragment"
+        android:name="com.jayas.dm_assistant.ui.character.CharacterSheetFragment"
+        android:label="Character Sheet"
+        tools:layout="@layout/fragment_character_sheet" />
+    <action
+        android:id="@+id/action_dashboardFragment_to_characterSheetFragment"
+        app:destination="@id/characterSheetFragment" />
+
+</navigation>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.dashboard.DashboardFragment">
+
+    <TextView
+        android:id="@+id/text_dashboard_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="DM's Assistant"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_v1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.33" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_v2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.66" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_monsters"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toBottomOf="@+id/text_dashboard_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v1">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_monster"/>
+            <TextView style="@style/DashboardTileText" android:text="Monsters"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_spells"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_monsters"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v1"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v2">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_spells"/>
+            <TextView style="@style/DashboardTileText" android:text="Spells"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_magic_items"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_monsters"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v2"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_item"/>
+            <TextView style="@style/DashboardTileText" android:text="Magic Items"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_armor"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toBottomOf="@+id/tile_monsters"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v1">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_armor"/>
+            <TextView style="@style/DashboardTileText" android:text="Armor"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_weapons"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_armor"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v1"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v2">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_weapon"/>
+            <TextView style="@style/DashboardTileText" android:text="Weapons"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_notes"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_armor"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v2"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_notes"/>
+            <TextView style="@style/DashboardTileText" android:text="Notes"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_combat_tracker"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toBottomOf="@+id/tile_armor"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v1">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_combat"/>
+            <TextView style="@style/DashboardTileText" android:text="Combat"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_map_generator"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_combat_tracker"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v1"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v2">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_map"/>
+            <TextView style="@style/DashboardTileText" android:text="Map"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_npcs"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_combat_tracker"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v2"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_npc"/>
+            <TextView style="@style/DashboardTileText" android:text="NPCs"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_support"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toBottomOf="@+id/tile_combat_tracker"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v1">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_support"/>
+            <TextView style="@style/DashboardTileText" android:text="Support"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tile_characters"
+        style="@style/DashboardTile"
+        app:layout_constraintTop_toTopOf="@+id/tile_support"
+        app:layout_constraintStart_toEndOf="@+id/guideline_v1"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_v2">
+        <LinearLayout style="@style/DashboardTileContent">
+            <ImageView style="@style/DashboardTileImage" android:src="@drawable/ic_group_black_24dp"/>
+            <TextView style="@style/DashboardTileText" android:text="Characters"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
